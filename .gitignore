@@ -1,0 +1,89 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Cache e artefatos de teste
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.cover
+*.log
+
+# MLflow
+mlruns/
+mlflow.db
+mlflow_test.db
+mlflow-artifacts/
+
+# DVC (cache, temporários e remote local ignorados; config e lock versionados)
+.dvc/cache/
+.dvc/tmp/
+.dvc/plots/
+.dvc/data/
+
+# Dados e modelos (apenas .gitkeep permanece; DVC gerencia o restante)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+# O remote local do DVC (data/dvc_remote/) é versionado no git de propósito:
+# permite que um clone limpo recupere dados e modelos com `dvc pull`.
+
+# Configurações locais e segredos
+.env
+.env.local
+.env.*.local
+secrets/
+*.pem
+*.key
+
+# IDEs e SO
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Lock (apenas uv.lock deve ser versionado)
+poetry.lock
+
+# Agentes e planos locais do Kimi Code
+.agents/
+.plan/
