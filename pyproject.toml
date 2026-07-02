@@ -1,0 +1,61 @@
+[project]
+name = "fiap-fase2-recommender"
+version = "0.1.0"
+description = "Sistema de recomendação de produtos com PyTorch MLP, DVC e MLflow — FIAP Fase 2 Tech Challenge."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Humberto Sena Santos" }]
+license = { text = "MIT" }
+keywords = ["recommendation-system", "pytorch", "mlflow", "dvc", "fastapi"]
+dependencies = []
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+indent-width = 4
+exclude = [
+    ".git",
+    ".venv",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "/data",
+    "/models",
+    "/mlruns",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # Pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "D",   # pydocstyle (docstrings Google)
+]
+ignore = ["E501"]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "unit: testes unitários rápidos e isolados",
+    "integration: testes de integração entre componentes",
+    "schema: validação de contratos de dados",
+    "smoke: testes de sanidade pós-deploy",
+]
