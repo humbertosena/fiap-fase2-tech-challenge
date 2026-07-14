@@ -1,0 +1,19 @@
+mlp:
+  embedding_dim: 32
+  hidden_dims: [128, 64, 32]
+  dropout: 0.2
+  epochs: 30
+  lr: 0.001
+  batch_size: 256
+  early_stopping_patience: 5
+  min_interactions: 5
+  relevance_threshold: 4.0
+  train_test_fraction: 0.8
+  negative_samples: 4
+
+metrics:
+  ks: [5, 10]
+  relevance_threshold: 4.0
+
+registry:
+  production_threshold: 0.05
