@@ -1,0 +1,28 @@
+stages:
+  prepare:
+    cmd: uv run python -m recommender.data.prepare
+    deps:
+      - src/recommender/data/prepare.py
+      - src/recommender/utils/config.py
+      - src/recommender/utils/logging_config.py
+      - src/recommender/utils/mlflow_utils.py
+      - src/recommender/utils/seeds.py
+    outs:
+      - data/raw/interactions.csv
+
+  feature_eng:
+    cmd: uv run python -m recommender.data.feature_engineering
+    deps:
+      - src/recommender/data/feature_engineering.py
+      - src/recommender/utils/experiment_config.py
+      - data/raw/interactions.csv
+    params:
+      - configs/experiment_config.yaml:
+          - mlp.min_interactions
+          - mlp.train_test_fraction
+    outs:
+      - data/processed/interactions.csv
+      - data/processed/user2idx.json
+      - data/processed/item2idx.json
+      - data/processed/interactions_train.csv
+      - data/processed/interactions_test.csv
