@@ -1,0 +1,76 @@
+# Git e CI/CD
+.git
+.github
+.gitignore
+.pre-commit-config.yaml
+
+# Ambiente virtual
+.venv
+venv
+ENV
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+dist
+build
+
+# Dados e modelos locais
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+# MLflow
+mlruns
+mlflow.db
+mlflow-artifacts
+
+# DVC (cache e temporários ignorados; config e ignore copiados)
+.dvc/cache/
+.dvc/tmp/
+.dvc/plots/
+data/dvc_remote/*
+!data/dvc_remote/.gitkeep
+
+# Métricas e logs
+metrics/*
+!metrics/.gitkeep
+*.log
+
+# Lock files locais (o uv.lock pode ser versionado)
+poetry.lock
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+secrets
+
+# IDEs e SO
+.vscode
+.idea
+*.swp
+.DS_Store
+
+# Documentação e notebooks
+notebooks
+planos
+*.md
+!README.md
+
+
+
+# Planejamento local e agentes
+.plan
+.agents
+.claude
