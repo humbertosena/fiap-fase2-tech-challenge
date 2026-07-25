@@ -26,3 +26,57 @@ stages:
       - data/processed/item2idx.json
       - data/processed/interactions_train.csv
       - data/processed/interactions_test.csv
+
+  train:
+    cmd: uv run python -m recommender.training.train
+    deps:
+      - src/recommender/training/train.py
+      - src/recommender/models/base.py
+      - src/recommender/models/neural_recommender.py
+      - src/recommender/models/baseline_models.py
+      - src/recommender/models/factory.py
+      - src/recommender/models/pyfunc_wrapper.py
+      - src/recommender/data/feature_engineering.py
+      - src/recommender/utils/experiment_config.py
+      - data/processed/interactions_train.csv
+      - data/processed/interactions_test.csv
+      - data/processed/user2idx.json
+      - data/processed/item2idx.json
+    params:
+      - configs/experiment_config.yaml:
+          - mlp
+    outs:
+      - models/model.pt
+      - models/encoder.pkl
+      - models/baselines.pkl
+
+  evaluate:
+    cmd: uv run python -m recommender.evaluation.evaluate
+    deps:
+      - src/recommender/evaluation/evaluate.py
+      - src/recommender/evaluation/metrics.py
+      - src/recommender/evaluation/strategy.py
+      - src/recommender/models/neural_recommender.py
+      - src/recommender/models/baseline_models.py
+      - models/model.pt
+      - models/encoder.pkl
+      - models/baselines.pkl
+      - data/processed/interactions_train.csv
+      - data/processed/interactions_test.csv
+    params:
+      - configs/experiment_config.yaml:
+          - metrics
+    metrics:
+      - metrics/metrics.json:
+          cache: false
+
+  register:
+    cmd: uv run python -m recommender.registry.register_model
+    deps:
+      - src/recommender/registry/register_model.py
+      - metrics/metrics.json
+    params:
+      - configs/experiment_config.yaml:
+          - registry
+    outs:
+      - models/production_version.txt
