@@ -1,0 +1,226 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python -m recommender.data.prepare
+    deps:
+    - path: src/recommender/data/prepare.py
+      hash: md5
+      md5: 7022ebdb867e188e9c6395d10baeaf34
+      size: 2775
+    - path: src/recommender/utils/config.py
+      hash: md5
+      md5: ce0dbe644a21115565385265f72f3f56
+      size: 1484
+    - path: src/recommender/utils/logging_config.py
+      hash: md5
+      md5: ba7249ef7a7e19122bd13d3571921785
+      size: 926
+    - path: src/recommender/utils/mlflow_utils.py
+      hash: md5
+      md5: a585bdcc0c8c91aa28c9771d4e6381d2
+      size: 2076
+    - path: src/recommender/utils/seeds.py
+      hash: md5
+      md5: 25b7a0bbe08c71f0d1f06646ea398068
+      size: 800
+    outs:
+    - path: data/raw/interactions.csv
+      hash: md5
+      md5: ad3c6cf0bc7d2e9d40d33a64366258f0
+      size: 1979206
+  feature_eng:
+    cmd: uv run python -m recommender.data.feature_engineering
+    deps:
+    - path: data/raw/interactions.csv
+      hash: md5
+      md5: ad3c6cf0bc7d2e9d40d33a64366258f0
+      size: 1979206
+    - path: src/recommender/data/feature_engineering.py
+      hash: md5
+      md5: b2f9736cf47237aa3918b64f2051c8ac
+      size: 6132
+    - path: src/recommender/utils/experiment_config.py
+      hash: md5
+      md5: c3845a89116a37e813207dd48682d754
+      size: 874
+    params:
+      configs/experiment_config.yaml:
+        mlp.min_interactions: 5
+        mlp.train_test_fraction: 0.8
+    outs:
+    - path: data/processed/interactions.csv
+      hash: md5
+      md5: ec31113eb254ea7ecafcb2624e470ed8
+      size: 2735087
+    - path: data/processed/interactions_test.csv
+      hash: md5
+      md5: d7a51f8dd85e5cb57cd8e05aff6b2d9d
+      size: 559982
+    - path: data/processed/interactions_train.csv
+      hash: md5
+      md5: 93b8e4b1f44336d9d705bc0f7d1d899c
+      size: 2175156
+    - path: data/processed/item2idx.json
+      hash: md5
+      md5: c88c6ab7ce689b48616f58eb0acc35fa
+      size: 16703
+    - path: data/processed/user2idx.json
+      hash: md5
+      md5: 92926514c0524e26d7d8acec301b04d8
+      size: 11098
+  train:
+    cmd: uv run python -m recommender.training.train
+    deps:
+    - path: data/processed/interactions_test.csv
+      hash: md5
+      md5: d7a51f8dd85e5cb57cd8e05aff6b2d9d
+      size: 559982
+    - path: data/processed/interactions_train.csv
+      hash: md5
+      md5: 93b8e4b1f44336d9d705bc0f7d1d899c
+      size: 2175156
+    - path: data/processed/item2idx.json
+      hash: md5
+      md5: c88c6ab7ce689b48616f58eb0acc35fa
+      size: 16703
+    - path: data/processed/user2idx.json
+      hash: md5
+      md5: 92926514c0524e26d7d8acec301b04d8
+      size: 11098
+    - path: src/recommender/data/feature_engineering.py
+      hash: md5
+      md5: b2f9736cf47237aa3918b64f2051c8ac
+      size: 6132
+    - path: src/recommender/models/base.py
+      hash: md5
+      md5: 3c5dc1765f235bf996fb3a2866144bb8
+      size: 989
+    - path: src/recommender/models/baseline_models.py
+      hash: md5
+      md5: 377ca691874be8f7e282d891f75732f3
+      size: 5199
+    - path: src/recommender/models/factory.py
+      hash: md5
+      md5: 85bbc7e30f0376a98b82e14407549895
+      size: 1394
+    - path: src/recommender/models/neural_recommender.py
+      hash: md5
+      md5: 9125625053d6e571e1611c8507643d3c
+      size: 3346
+    - path: src/recommender/models/pyfunc_wrapper.py
+      hash: md5
+      md5: 63127e0306577684f343a79fb49d5336
+      size: 1215
+    - path: src/recommender/training/train.py
+      hash: md5
+      md5: cf578123ca491fdedc6eaeedaa0f854e
+      size: 16836
+    - path: src/recommender/utils/experiment_config.py
+      hash: md5
+      md5: c3845a89116a37e813207dd48682d754
+      size: 874
+    params:
+      configs/experiment_config.yaml:
+        mlp:
+          embedding_dim: 32
+          hidden_dims:
+          - 128
+          - 64
+          - 32
+          dropout: 0.2
+          epochs: 30
+          lr: 0.001
+          batch_size: 256
+          early_stopping_patience: 5
+          min_interactions: 5
+          relevance_threshold: 4.0
+          train_test_fraction: 0.8
+          negative_samples: 4
+    outs:
+    - path: models/baselines.pkl
+      hash: md5
+      md5: f182529f39cae127048453b3be37b74e
+      size: 10790360
+    - path: models/encoder.pkl
+      hash: md5
+      md5: 5d69455ee6879cdcb3af18e109a5e3c1
+      size: 13030
+    - path: models/model.pt
+      hash: md5
+      md5: 04c354bdf76d83da2e137e2efd45ee6a
+      size: 371813
+  evaluate:
+    cmd: uv run python -m recommender.evaluation.evaluate
+    deps:
+    - path: data/processed/interactions_test.csv
+      hash: md5
+      md5: d7a51f8dd85e5cb57cd8e05aff6b2d9d
+      size: 559982
+    - path: data/processed/interactions_train.csv
+      hash: md5
+      md5: 93b8e4b1f44336d9d705bc0f7d1d899c
+      size: 2175156
+    - path: models/baselines.pkl
+      hash: md5
+      md5: f182529f39cae127048453b3be37b74e
+      size: 10790360
+    - path: models/encoder.pkl
+      hash: md5
+      md5: 5d69455ee6879cdcb3af18e109a5e3c1
+      size: 13030
+    - path: models/model.pt
+      hash: md5
+      md5: 04c354bdf76d83da2e137e2efd45ee6a
+      size: 371813
+    - path: src/recommender/evaluation/evaluate.py
+      hash: md5
+      md5: 999dfd03f995d3b6db513e7e2ade5d93
+      size: 9593
+    - path: src/recommender/evaluation/metrics.py
+      hash: md5
+      md5: ec4120f77592652db8b7dad04c4c6af6
+      size: 2997
+    - path: src/recommender/evaluation/strategy.py
+      hash: md5
+      md5: 5f8e7514531457c737589cbbdce8697d
+      size: 2533
+    - path: src/recommender/models/baseline_models.py
+      hash: md5
+      md5: 377ca691874be8f7e282d891f75732f3
+      size: 5199
+    - path: src/recommender/models/neural_recommender.py
+      hash: md5
+      md5: 9125625053d6e571e1611c8507643d3c
+      size: 3346
+    params:
+      configs/experiment_config.yaml:
+        metrics:
+          ks:
+          - 5
+          - 10
+          relevance_threshold: 4.0
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 61ba43a43d7a39720d9d11b987842a3d
+      size: 1814
+  register:
+    cmd: uv run python -m recommender.registry.register_model
+    deps:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 61ba43a43d7a39720d9d11b987842a3d
+      size: 1814
+    - path: src/recommender/registry/register_model.py
+      hash: md5
+      md5: a332a8991e6ab6f124c2150270fa0014
+      size: 7657
+    params:
+      configs/experiment_config.yaml:
+        registry:
+          production_threshold: 0.05
+    outs:
+    - path: models/production_version.txt
+      hash: md5
+      md5: 83a69ae518e72246f3fc147cec2236d9
+      size: 133
